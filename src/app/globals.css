@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Custom Properties ─────────────────────────────────── */
+:root {
+  --color-void: #0A0B0D;
+  --color-deep: #111318;
+  --color-surface: #181C24;
+  --color-raised: #1E2433;
+  --color-steel-blue: #1E90FF;
+  --color-steel-light: #4FAEFF;
+  --color-orange-molten: #FF6B1A;
+  --color-orange-glow: #FF8C42;
+  --color-blueprint-line: #2A5298;
+  --color-spark: #FFAA00;
+  --color-text-primary: #F0F4FF;
+  --color-text-secondary: #8A9AB5;
+  --color-border-dim: #1A2035;
+  --color-border-mid: #2A3550;
+  --color-border-bright: #3A5070;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-text-primary);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Custom Cursor (desktop only) ──────────────────────── */
+@media (pointer: fine) {
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+}
+
+/* ─── Reduced Motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Blueprint Grid Background ──────────────────────────── */
+.blueprint-bg {
+  background-color: var(--color-void);
+  background-image:
+    linear-gradient(rgba(42, 82, 152, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 82, 152, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.blueprint-bg-bright {
+  background-image:
+    linear-gradient(rgba(42, 82, 152, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 82, 152, 0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── Typography Utility Classes ─────────────────────────── */
+.font-heading {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+.text-hero {
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-weight: 900;
+}
+
+.text-display {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 900;
+}
+
+.text-section-title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.label-text {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ─── Glow Effects ───────────────────────────────────────── */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(30, 144, 255, 0.3), 0 0 60px rgba(30, 144, 255, 0.1);
+}
+
+.glow-orange {
+  box-shadow: 0 0 20px rgba(255, 107, 26, 0.4), 0 0 60px rgba(255, 107, 26, 0.15);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 30px rgba(30, 144, 255, 0.5);
+}
+
+/* ─── Gradient Text ──────────────────────────────────────── */
+.gradient-text-steel {
+  background: linear-gradient(135deg, #4FAEFF 0%, #FF8C42 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradientX 4s ease infinite;
+}
+
+@keyframes gradientX {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ─── Selection Style ────────────────────────────────────── */
+::selection {
+  background: rgba(30, 144, 255, 0.3);
+  color: #F0F4FF;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-bright);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-steel-blue);
+}
+
+/* ─── Focus Visible ──────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-steel-blue);
+  outline-offset: 3px;
+}
+
+/* ─── WhatsApp Button ────────────────────────────────────── */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 90;
+}
+
+/* ─── Horizontal track transform perf ───────────────────── */
+.horizontal-track {
+  will-change: transform;
+}
+
+/* ─── Spark line animation ───────────────────────────────── */
+@keyframes sparkTravel {
+  0% { stroke-dashoffset: 1000; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
